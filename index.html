@@ -1,0 +1,4745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vijayalakshmi Lakshminarayanan | IT Infrastructure Professional</title>
+
+<meta name="description"
+content="Vijayalakshmi Lakshminarayanan - IT Infrastructure and Network Operations Professional">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root{
+
+    --blue:#1683ff;
+    --blue2:#00b7ff;
+    --cyan:#00d9ff;
+    --blueDark:#0755b8;
+
+    --black:#03060a;
+    --black2:#070b11;
+    --card:#0a1018;
+    --card2:#0d151f;
+
+    --white:#f5f9ff;
+    --text:#9baabd;
+    --muted:#596a7e;
+
+    --border:rgba(0,183,255,.16);
+
+    --glow:
+        0 0 20px rgba(22,131,255,.35),
+        0 0 60px rgba(22,131,255,.10);
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(0,102,255,.13),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 60%,
+            rgba(0,183,255,.08),
+            transparent 30%
+        ),
+
+        #03060a;
+
+    color:var(--white);
+
+    font-family:Inter,sans-serif;
+
+    overflow-x:hidden;
+}
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:-3;
+
+    background-image:
+
+        linear-gradient(
+            rgba(22,131,255,.035) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(22,131,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size:55px 55px;
+
+    animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+
+    from{
+        background-position:0 0,0 0;
+    }
+
+    to{
+        background-position:55px 55px,55px 55px;
+    }
+}
+
+::selection{
+
+    background:var(--blue);
+
+    color:#fff;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+    width:7px;
+}
+
+::-webkit-scrollbar-track{
+    background:#03060a;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:
+        linear-gradient(
+            var(--blueDark),
+            var(--cyan)
+        );
+
+    border-radius:20px;
+
+    box-shadow:
+        0 0 15px var(--blue);
+}
+
+
+/* =====================================================
+   LOADING SCREEN
+===================================================== */
+
+.loader{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:999999;
+
+    background:#03060a;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    transition:
+        opacity .8s ease,
+        visibility .8s ease;
+}
+
+.loader.hide{
+
+    opacity:0;
+
+    visibility:hidden;
+}
+
+.loader-logo{
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:38px;
+
+    font-weight:700;
+
+    color:white;
+
+    text-shadow:
+        0 0 20px
+        rgba(0,183,255,.6);
+
+    animation:
+        loaderPulse
+        1.3s
+        infinite alternate;
+}
+
+.loader-logo span{
+    color:var(--cyan);
+}
+
+@keyframes loaderPulse{
+
+    to{
+        text-shadow:
+            0 0 10px #1683ff,
+            0 0 50px #00b7ff;
+    }
+}
+
+.loader-bar{
+
+    width:180px;
+
+    height:2px;
+
+    background:#101a26;
+
+    margin-top:20px;
+
+    overflow:hidden;
+}
+
+.loader-bar span{
+
+    display:block;
+
+    height:100%;
+
+    width:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #1683ff,
+            #00d9ff
+        );
+
+    box-shadow:
+        0 0 15px #00b7ff;
+
+    animation:
+        loading
+        1.8s
+        forwards;
+}
+
+@keyframes loading{
+
+    to{
+        width:100%;
+    }
+}
+
+
+/* =====================================================
+   CURSOR
+===================================================== */
+
+.cursor{
+
+    position:fixed;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--cyan);
+
+    pointer-events:none;
+
+    z-index:99999;
+
+    transform:translate(-50%,-50%);
+
+    box-shadow:
+
+        0 0 10px var(--cyan),
+        0 0 25px var(--blue),
+        0 0 50px rgba(0,183,255,.4);
+}
+
+.cursor-ring{
+
+    position:fixed;
+
+    width:35px;
+    height:35px;
+
+    border:
+        1px solid
+        rgba(0,183,255,.45);
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:99998;
+
+    transform:translate(-50%,-50%);
+
+    transition:
+        width .3s,
+        height .3s,
+        box-shadow .3s;
+}
+
+.cursor-ring.hover{
+
+    width:70px;
+    height:70px;
+
+    border-color:var(--cyan);
+
+    box-shadow:
+        0 0 30px
+        rgba(0,183,255,.25);
+}
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+#particles{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-5;
+
+    pointer-events:none;
+}
+
+
+/* =====================================================
+   BACKGROUND ORBS
+===================================================== */
+
+.blob{
+
+    position:fixed;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    pointer-events:none;
+
+    z-index:-4;
+}
+
+.blob1{
+
+    width:350px;
+    height:350px;
+
+    background:#0066ff;
+
+    opacity:.15;
+
+    left:-150px;
+    top:10%;
+
+    animation:
+        orbOne
+        12s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.blob2{
+
+    width:420px;
+    height:420px;
+
+    background:#00b7ff;
+
+    opacity:.09;
+
+    right:-180px;
+    top:55%;
+
+    animation:
+        orbTwo
+        15s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+@keyframes orbOne{
+
+    0%{
+        transform:translate(0,0) scale(1);
+    }
+
+    50%{
+        transform:translate(200px,100px) scale(1.2);
+    }
+
+    100%{
+        transform:translate(100px,250px) scale(.9);
+    }
+}
+
+@keyframes orbTwo{
+
+    0%{
+        transform:translate(0,0) scale(1);
+    }
+
+    50%{
+        transform:translate(-180px,-120px) scale(1.25);
+    }
+
+    100%{
+        transform:translate(-100px,100px) scale(.9);
+    }
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+header{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    z-index:5000;
+
+    background:
+        rgba(3,6,10,.78);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:
+        1px solid
+        rgba(0,183,255,.10);
+
+    box-shadow:
+        0 5px 40px
+        rgba(0,0,0,.4);
+}
+
+nav{
+
+    width:min(1180px,90%);
+
+    height:75px;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.logo{
+
+    font-family:
+        "JetBrains Mono";
+
+    font-weight:700;
+
+    font-size:21px;
+
+    color:#fff;
+
+    text-shadow:
+        0 0 15px
+        rgba(0,183,255,.3);
+}
+
+.logo span{
+
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 15px #1683ff,
+        0 0 35px rgba(0,183,255,.5);
+}
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:28px;
+}
+
+.nav-links a{
+
+    position:relative;
+
+    color:#8292a7;
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    transition:.4s;
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:-9px;
+
+    width:0;
+
+    height:2px;
+
+    transform:translateX(-50%);
+
+    background:
+        linear-gradient(
+            90deg,
+            #1683ff,
+            #00d9ff
+        );
+
+    box-shadow:
+        0 0 10px #00b7ff;
+
+    transition:.4s;
+}
+
+.nav-links a:hover{
+
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 12px
+        rgba(0,183,255,.5);
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.contact-nav{
+
+    padding:9px 14px;
+
+    border:
+        1px solid
+        rgba(0,183,255,.3);
+
+    border-radius:5px;
+
+    color:var(--cyan)!important;
+}
+
+.contact-nav:hover{
+
+    background:
+        rgba(0,183,255,.08);
+
+    box-shadow:
+        0 0 25px
+        rgba(0,183,255,.15);
+}
+
+.menu{
+
+    display:none;
+
+    border:0;
+
+    background:none;
+
+    color:var(--cyan);
+
+    font-size:25px;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+.container{
+
+    width:min(1180px,90%);
+
+    margin:auto;
+}
+
+section{
+
+    padding:110px 0;
+
+    position:relative;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    padding-top:130px;
+
+    position:relative;
+}
+
+.hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:1px;
+
+    left:0;
+    top:50%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(0,183,255,.5),
+            transparent
+        );
+
+    animation:
+        laser
+        5s
+        linear
+        infinite;
+
+    opacity:.4;
+}
+
+@keyframes laser{
+
+    0%{
+        transform:translateX(-100%);
+    }
+
+    100%{
+        transform:translateX(300%);
+    }
+}
+
+.hero-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1.15fr
+        .85fr;
+
+    gap:80px;
+
+    align-items:center;
+}
+
+
+/* =====================================================
+   BADGE
+===================================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 13px;
+
+    border-radius:50px;
+
+    background:
+        rgba(0,183,255,.05);
+
+    border:
+        1px solid
+        rgba(0,183,255,.25);
+
+    color:var(--cyan);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    animation:
+        badgeGlow
+        2s
+        ease-in-out
+        infinite alternate;
+}
+
+@keyframes badgeGlow{
+
+    from{
+        box-shadow:
+            0 0 5px
+            rgba(0,183,255,.04);
+    }
+
+    to{
+        box-shadow:
+            0 0 30px
+            rgba(0,183,255,.2);
+    }
+}
+
+.badge-dot{
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--cyan);
+
+    box-shadow:
+        0 0 10px var(--cyan);
+
+    animation:
+        dotPulse
+        1.3s
+        infinite;
+}
+
+@keyframes dotPulse{
+
+    50%{
+        transform:scale(.4);
+        opacity:.5;
+    }
+}
+
+
+/* =====================================================
+   HERO TITLE
+===================================================== */
+
+.hero h1{
+
+    font-size:
+        clamp(50px,7vw,88px);
+
+    line-height:.94;
+
+    letter-spacing:-6px;
+
+    margin-top:25px;
+
+    animation:
+        heroTitle
+        1.2s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes heroTitle{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(50px);
+
+        filter:blur(12px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+
+        filter:blur(0);
+    }
+}
+
+.hero h1 span{
+
+    background:
+        linear-gradient(
+            90deg,
+            #1683ff,
+            #00d9ff,
+            #1683ff
+        );
+
+    background-size:200%;
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    animation:
+        blueText
+        4s
+        linear
+        infinite;
+
+    position:relative;
+}
+
+@keyframes blueText{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:200%;
+    }
+}
+
+.hero h1 span::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:100%;
+
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #00d9ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 15px #00b7ff;
+
+    animation:
+        underlineMove
+        3s
+        ease-in-out
+        infinite;
+}
+
+@keyframes underlineMove{
+
+    0%,100%{
+        opacity:.3;
+        transform:scaleX(.5);
+    }
+
+    50%{
+        opacity:1;
+        transform:scaleX(1);
+    }
+}
+
+
+/* =====================================================
+   HERO TEXT
+===================================================== */
+
+.role{
+
+    margin-top:25px;
+
+    font-family:
+        "JetBrains Mono";
+
+    color:var(--cyan);
+
+    font-size:13px;
+
+    text-shadow:
+        0 0 15px
+        rgba(0,183,255,.35);
+}
+
+.hero-text{
+
+    color:var(--text);
+
+    line-height:1.9;
+
+    font-size:13px;
+
+    max-width:680px;
+
+    margin-top:20px;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.buttons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:30px;
+}
+
+.btn{
+
+    padding:14px 20px;
+
+    border-radius:6px;
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    transition:.4s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.35),
+            transparent
+        );
+
+    transition:.6s;
+}
+
+.btn:hover::before{
+    left:120%;
+}
+
+.btn-primary{
+
+    color:white;
+
+    background:
+        linear-gradient(
+            110deg,
+            #0755b8,
+            #1683ff,
+            #00b7ff
+        );
+
+    background-size:200%;
+
+    box-shadow:
+        0 0 20px
+        rgba(22,131,255,.25);
+
+    animation:
+        buttonGradient
+        4s
+        linear
+        infinite;
+}
+
+@keyframes buttonGradient{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:200%;
+    }
+}
+
+.btn-primary:hover{
+
+    transform:
+        translateY(-6px)
+        scale(1.04);
+
+    box-shadow:
+        0 15px 40px
+        rgba(22,131,255,.35),
+        0 0 30px
+        rgba(0,183,255,.2);
+}
+
+.btn-secondary{
+
+    border:
+        1px solid
+        rgba(0,183,255,.25);
+
+    color:#aab8c8;
+
+    background:
+        rgba(0,183,255,.03);
+}
+
+.btn-secondary:hover{
+
+    color:var(--cyan);
+
+    border-color:var(--cyan);
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        0 0 25px
+        rgba(0,183,255,.12);
+}
+
+
+/* =====================================================
+   SOCIAL
+===================================================== */
+
+.socials{
+
+    display:flex;
+
+    gap:8px;
+
+    margin-top:25px;
+}
+
+.socials a{
+
+    width:38px;
+    height:38px;
+
+    display:grid;
+
+    place-items:center;
+
+    border:
+        1px solid
+        rgba(0,183,255,.15);
+
+    border-radius:6px;
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    color:#66778b;
+
+    transition:.4s;
+}
+
+.socials a:hover{
+
+    color:var(--cyan);
+
+    border-color:var(--cyan);
+
+    transform:
+        translateY(-6px)
+        rotate(6deg);
+
+    box-shadow:
+        0 0 25px
+        rgba(0,183,255,.15);
+}
+
+
+/* =====================================================
+   HERO CARD
+===================================================== */
+
+.hero-card-wrap{
+    perspective:1200px;
+}
+
+.hero-card{
+
+    max-width:390px;
+
+    margin:auto;
+
+    padding:32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(12,20,30,.96),
+            rgba(5,10,16,.96)
+        );
+
+    border:
+        1px solid
+        rgba(0,183,255,.22);
+
+    border-radius:20px;
+
+    box-shadow:
+
+        0 30px 100px
+        rgba(0,0,0,.55),
+
+        0 0 60px
+        rgba(0,102,255,.08);
+
+    position:relative;
+
+    overflow:hidden;
+
+    transform-style:preserve-3d;
+
+    transition:.15s;
+}
+
+.hero-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    border-radius:50%;
+
+    background:#0066ff;
+
+    filter:blur(90px);
+
+    top:-150px;
+    right:-120px;
+
+    opacity:.15;
+
+    animation:
+        cardOrb
+        5s
+        ease-in-out
+        infinite alternate;
+}
+
+@keyframes cardOrb{
+
+    to{
+        transform:
+            translate(-80px,100px);
+    }
+}
+
+.hero-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 30%,
+            rgba(0,183,255,.07),
+            transparent 70%
+        );
+
+    transform:
+        translateX(-100%);
+
+    animation:
+        cardScan
+        5s
+        infinite;
+}
+
+@keyframes cardScan{
+
+    0%{
+        transform:translateX(-100%);
+    }
+
+    60%,100%{
+        transform:translateX(100%);
+    }
+}
+
+.card-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:8px;
+
+    color:#526477;
+}
+
+.online{
+
+    color:var(--cyan);
+
+    display:flex;
+
+    gap:6px;
+
+    align-items:center;
+}
+
+.online-dot{
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:var(--cyan);
+
+    box-shadow:
+        0 0 15px var(--cyan);
+
+    animation:
+        dotPulse
+        1.5s
+        infinite;
+}
+
+.profile-icon{
+
+    width:120px;
+    height:120px;
+
+    margin:55px auto 30px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    color:var(--cyan);
+
+    font-size:45px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,183,255,.12),
+            rgba(0,102,255,.03)
+        );
+
+    border:
+        1px solid
+        rgba(0,183,255,.3);
+
+    box-shadow:
+
+        0 0 35px
+        rgba(0,183,255,.12),
+
+        inset 0 0 30px
+        rgba(0,183,255,.05);
+
+    animation:
+        profileFloat
+        4s
+        ease-in-out
+        infinite;
+}
+
+@keyframes profileFloat{
+
+    0%,100%{
+        transform:
+            translateY(0)
+            rotate(0);
+    }
+
+    50%{
+        transform:
+            translateY(-12px)
+            rotate(4deg);
+    }
+}
+
+.card-name{
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:800;
+}
+
+.card-role{
+
+    text-align:center;
+
+    color:var(--cyan);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:8px;
+
+    margin-top:7px;
+
+    text-shadow:
+        0 0 12px
+        rgba(0,183,255,.4);
+}
+
+.card-lines{
+
+    margin-top:30px;
+
+    display:grid;
+
+    gap:9px;
+}
+
+.line{
+
+    height:7px;
+
+    border-radius:10px;
+
+    background:#111a25;
+
+    overflow:hidden;
+}
+
+.line span{
+
+    display:block;
+
+    height:100%;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #0755b8,
+            #1683ff,
+            #00d9ff
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(0,183,255,.5);
+
+    animation:
+        loadBar
+        2s
+        forwards;
+}
+
+.line:nth-child(1) span{
+    width:92%;
+}
+
+.line:nth-child(2) span{
+    width:85%;
+}
+
+.line:nth-child(3) span{
+    width:78%;
+}
+
+@keyframes loadBar{
+
+    from{
+        width:0;
+    }
+}
+
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.section-title{
+    margin-bottom:50px;
+}
+
+.section-number{
+
+    color:var(--cyan);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    text-shadow:
+        0 0 12px
+        rgba(0,183,255,.5);
+}
+
+.section-title h2{
+
+    font-size:
+        clamp(38px,5vw,62px);
+
+    letter-spacing:-4px;
+
+    margin-top:8px;
+}
+
+.section-title p{
+
+    color:var(--text);
+
+    font-size:12px;
+
+    line-height:1.8;
+
+    max-width:650px;
+
+    margin-top:12px;
+}
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:
+        translateY(70px)
+        scale(.96);
+
+    filter:blur(8px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s cubic-bezier(.2,.7,.2,1),
+        filter 1s ease;
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    filter:blur(0);
+}
+
+
+/* =====================================================
+   ABOUT CARDS
+===================================================== */
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:18px;
+}
+
+.card{
+
+    padding:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,16,24,.95),
+            rgba(6,10,16,.95)
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:13px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.5s;
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:0;
+
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #1683ff,
+            #00d9ff
+        );
+
+    box-shadow:
+        0 0 15px
+        #00b7ff;
+
+    transition:.6s;
+}
+
+.card:hover::before{
+    width:100%;
+}
+
+.card:hover{
+
+    transform:
+        translateY(-12px);
+
+    border-color:
+        rgba(0,183,255,.35);
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.4),
+
+        0 0 30px
+        rgba(0,183,255,.05);
+}
+
+.card h3{
+
+    font-size:20px;
+
+    margin-bottom:15px;
+}
+
+.card p{
+
+    color:var(--text);
+
+    font-size:12px;
+
+    line-height:1.9;
+}
+
+.info-list{
+    list-style:none;
+}
+
+.info-list li{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:13px 0;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.05);
+
+    font-size:10px;
+}
+
+.info-list span:first-child{
+    color:var(--muted);
+}
+
+.info-list span:last-child{
+    font-weight:600;
+    color:#dce7f4;
+}
+
+
+/* =====================================================
+   SKILLS
+===================================================== */
+
+.skills{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:16px;
+}
+
+.skill{
+
+    padding:28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0a1018,
+            #070c13
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:13px;
+
+    transition:.5s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.skill::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    background:
+        rgba(0,183,255,.12);
+
+    border-radius:50%;
+
+    filter:blur(50px);
+
+    right:-60px;
+    top:-60px;
+
+    opacity:0;
+
+    transition:.5s;
+}
+
+.skill:hover::before{
+    opacity:1;
+}
+
+.skill:hover{
+
+    transform:
+        translateY(-14px)
+        rotateX(3deg);
+
+    border-color:
+        rgba(0,183,255,.35);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.4),
+
+        0 0 35px
+        rgba(0,183,255,.05);
+}
+
+.skill-icon{
+
+    width:48px;
+    height:48px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:10px;
+
+    background:
+        rgba(0,183,255,.06);
+
+    color:var(--cyan);
+
+    border:
+        1px solid
+        rgba(0,183,255,.2);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    margin-bottom:17px;
+
+    transition:.5s;
+
+    box-shadow:
+        inset 0 0 15px
+        rgba(0,183,255,.03);
+}
+
+.skill:hover .skill-icon{
+
+    transform:
+        rotateY(180deg)
+        scale(1.1);
+
+    box-shadow:
+        0 0 25px
+        rgba(0,183,255,.15);
+}
+
+.skill h3{
+    font-size:16px;
+}
+
+.skill p{
+
+    color:var(--text);
+
+    font-size:10px;
+
+    line-height:1.7;
+
+    margin-top:8px;
+}
+
+.tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:5px;
+
+    margin-top:16px;
+}
+
+.tag{
+
+    padding:6px 8px;
+
+    border-radius:4px;
+
+    color:#7fdfff;
+
+    background:
+        rgba(0,183,255,.05);
+
+    border:
+        1px solid
+        rgba(0,183,255,.12);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:7px;
+
+    transition:.3s;
+}
+
+.tag:hover{
+
+    background:
+        rgba(0,183,255,.15);
+
+    color:white;
+
+    border-color:
+        rgba(0,183,255,.4);
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 0 15px
+        rgba(0,183,255,.1);
+}
+
+
+/* =====================================================
+   TIMELINE
+===================================================== */
+
+.timeline{
+
+    position:relative;
+
+    max-width:900px;
+}
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:8px;
+
+    top:0;
+
+    bottom:0;
+
+    width:2px;
+
+    background:
+        linear-gradient(
+            var(--blue),
+            var(--cyan),
+            transparent
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(0,183,255,.3);
+}
+
+.timeline-item{
+
+    position:relative;
+
+    padding-left:45px;
+
+    margin-bottom:35px;
+}
+
+.timeline-dot{
+
+    position:absolute;
+
+    left:0;
+
+    top:5px;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    background:#050a11;
+
+    border:
+        4px solid
+        var(--blue);
+
+    box-shadow:
+        0 0 15px
+        #1683ff,
+        0 0 30px
+        rgba(0,183,255,.25);
+
+    animation:
+        timelinePulse
+        2s
+        infinite;
+}
+
+@keyframes timelinePulse{
+
+    50%{
+
+        box-shadow:
+            0 0 25px
+            #1683ff,
+            0 0 50px
+            rgba(0,183,255,.25);
+
+        transform:scale(1.15);
+    }
+}
+
+.timeline-card{
+
+    padding:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0a1018,
+            #070c13
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:13px;
+
+    transition:.5s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.timeline-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:100%;
+
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #00d9ff,
+            transparent
+        );
+
+    animation:
+        timelineScan
+        4s
+        infinite;
+}
+
+@keyframes timelineScan{
+
+    0%{
+        left:-100%;
+    }
+
+    50%,100%{
+        left:100%;
+    }
+}
+
+.timeline-card:hover{
+
+    transform:
+        translateX(12px);
+
+    border-color:
+        rgba(0,183,255,.35);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.45);
+}
+
+.date{
+
+    color:var(--cyan);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    text-shadow:
+        0 0 12px
+        rgba(0,183,255,.35);
+}
+
+.timeline-card h3{
+
+    font-size:21px;
+
+    margin-top:8px;
+}
+
+.company{
+
+    color:var(--text);
+
+    font-size:10px;
+
+    margin-top:6px;
+}
+
+.timeline-card ul{
+
+    list-style:none;
+
+    margin-top:18px;
+}
+
+.timeline-card li{
+
+    color:var(--text);
+
+    font-size:10px;
+
+    line-height:1.8;
+
+    padding-left:18px;
+
+    margin:7px 0;
+
+    position:relative;
+}
+
+.timeline-card li::before{
+
+    content:">";
+
+    position:absolute;
+
+    left:0;
+
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 10px
+        #00b7ff;
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:15px;
+}
+
+.stat{
+
+    padding:30px;
+
+    text-align:center;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0a1018,
+            #070c13
+        );
+
+    transition:.5s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.stat::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    border-radius:50%;
+
+    background:#1683ff;
+
+    filter:blur(70px);
+
+    opacity:0;
+
+    top:-100px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    transition:.5s;
+}
+
+.stat:hover::before{
+    opacity:.15;
+}
+
+.stat:hover{
+
+    transform:
+        translateY(-10px);
+
+    border-color:
+        rgba(0,183,255,.35);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.4);
+}
+
+.stat strong{
+
+    display:block;
+
+    font-size:34px;
+
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 20px
+        rgba(0,183,255,.3);
+}
+
+.stat span{
+
+    color:var(--muted);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:8px;
+}
+
+
+/* =====================================================
+   EDUCATION
+===================================================== */
+
+.education{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:18px;
+}
+
+.education-card{
+
+    padding:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0a1018,
+            #070c13
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:13px;
+
+    transition:.5s;
+}
+
+.education-card:hover{
+
+    transform:
+        translateY(-12px);
+
+    border-color:
+        rgba(0,183,255,.35);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.45);
+}
+
+.education-card h3{
+
+    font-size:19px;
+
+    margin:17px 0 8px;
+}
+
+.education-card p{
+
+    color:var(--text);
+
+    font-size:11px;
+
+    line-height:1.8;
+}
+
+.score{
+
+    display:inline-block;
+
+    margin-top:18px;
+
+    padding:8px 12px;
+
+    border-radius:5px;
+
+    color:var(--cyan);
+
+    background:
+        rgba(0,183,255,.05);
+
+    border:
+        1px solid
+        rgba(0,183,255,.2);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:9px;
+
+    box-shadow:
+        0 0 15px
+        rgba(0,183,255,.04);
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact-box{
+
+    padding:90px 30px;
+
+    text-align:center;
+
+    border:
+        1px solid
+        rgba(0,183,255,.22);
+
+    border-radius:20px;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(0,183,255,.08),
+            transparent 60%
+        ),
+
+        #080e16;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.4);
+}
+
+.contact-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    border:
+        1px solid
+        rgba(0,183,255,.08);
+
+    border-radius:50%;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    animation:
+        contactRotate
+        12s
+        linear
+        infinite;
+}
+
+.contact-box::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    background:
+        #0066ff;
+
+    filter:blur(100px);
+
+    opacity:.08;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    animation:
+        contactPulse
+        4s
+        ease-in-out
+        infinite;
+}
+
+@keyframes contactRotate{
+
+    to{
+        transform:
+            translate(-50%,-50%)
+            rotate(360deg);
+    }
+}
+
+@keyframes contactPulse{
+
+    50%{
+        transform:
+            translate(-50%,-50%)
+            scale(1.3);
+    }
+}
+
+.contact-box h2{
+
+    font-size:
+        clamp(40px,6vw,70px);
+
+    letter-spacing:-5px;
+
+    margin:18px 0;
+
+    position:relative;
+
+    z-index:2;
+
+    background:
+        linear-gradient(
+            90deg,
+            white,
+            #00d9ff,
+            white
+        );
+
+    background-size:200%;
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    animation:
+        blueText
+        4s
+        linear
+        infinite;
+}
+
+.contact-box p{
+
+    max-width:600px;
+
+    margin:auto;
+
+    color:var(--text);
+
+    font-size:12px;
+
+    line-height:1.8;
+
+    position:relative;
+
+    z-index:2;
+}
+
+.contact-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-top:30px;
+
+    position:relative;
+
+    z-index:3;
+}
+
+.contact-links a{
+
+    padding:10px 14px;
+
+    border:
+        1px solid
+        rgba(0,183,255,.15);
+
+    border-radius:5px;
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:8px;
+
+    color:var(--text);
+
+    background:
+        rgba(3,6,10,.6);
+
+    transition:.4s;
+}
+
+.contact-links a:hover{
+
+    color:var(--cyan);
+
+    border-color:var(--cyan);
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 0 20px
+        rgba(0,183,255,.12);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+
+    padding:25px;
+
+    text-align:center;
+
+    border-top:
+        1px solid
+        rgba(0,183,255,.1);
+
+    color:var(--muted);
+
+    font-family:
+        "JetBrains Mono";
+
+    font-size:8px;
+}
+
+footer span{
+
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 10px
+        rgba(0,183,255,.3);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:1000px){
+
+    .hero-grid{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+    }
+
+    .hero-text{
+        margin:auto;
+    }
+
+    .buttons,
+    .socials{
+        justify-content:center;
+    }
+
+    .hero-card-wrap{
+        margin-top:30px;
+    }
+
+    .skills{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .education{
+        grid-template-columns:1fr;
+    }
+}
+
+
+@media(max-width:750px){
+
+    .nav-links{
+
+        display:none;
+
+        position:absolute;
+
+        left:0;
+
+        top:75px;
+
+        width:100%;
+
+        padding:25px;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        background:
+            rgba(3,6,10,.97);
+
+        border-bottom:
+            1px solid
+            rgba(0,183,255,.15);
+
+        box-shadow:
+            0 20px 40px
+            rgba(0,0,0,.5);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        letter-spacing:-4px;
+    }
+}
+
+
+@media(max-width:600px){
+
+    section{
+        padding:80px 0;
+    }
+
+    .skills,
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+
+        font-size:
+            clamp(42px,13vw,65px);
+
+        letter-spacing:-3px;
+    }
+
+    .cursor,
+    .cursor-ring{
+        display:none;
+    }
+
+    .contact-box{
+        padding:60px 20px;
+    }
+
+    .timeline-item{
+        padding-left:35px;
+    }
+
+    .timeline-card{
+        padding:22px;
+    }
+}
+
+
+/* =====================================================
+   REDUCE MOTION ACCESSIBILITY
+===================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:.01ms!important;
+
+        animation-iteration-count:1!important;
+
+        scroll-behavior:auto!important;
+
+        transition-duration:.01ms!important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOADING SCREEN
+===================================================== -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-logo">
+        V<span>L</span>_
+    </div>
+
+    <div class="loader-bar">
+        <span></span>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<canvas id="particles"></canvas>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+
+<!-- =====================================================
+     CURSOR
+===================================================== -->
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header>
+
+<nav>
+
+<a href="#home" class="logo">
+V<span>L</span>_
+</a>
+
+
+<div class="nav-links" id="navLinks">
+
+<a href="#home">HOME</a>
+
+<a href="#about">ABOUT</a>
+
+<a href="#skills">SKILLS</a>
+
+<a href="#experience">EXPERIENCE</a>
+
+<a href="#education">EDUCATION</a>
+
+<a href="#contact">CONTACT</a>
+
+</div>
+
+
+<button
+class="menu"
+onclick="toggleMenu()">
+
+☰
+
+</button>
+
+</nav>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+<div class="container">
+
+<div class="hero-grid">
+
+
+<div class="reveal">
+
+
+<div class="badge">
+
+<span class="badge-dot"></span>
+
+IT INFRASTRUCTURE PROFESSIONAL
+
+</div>
+
+
+<h1>
+
+Vijayalakshmi
+
+<br>
+
+<span>Lakshminarayanan</span>
+
+</h1>
+
+
+<div class="role">
+
+&gt;
+<span id="typing"></span>
+
+</div>
+
+
+<p class="hero-text">
+
+IT infrastructure and network operations professional
+with 3+ years of experience across incident management,
+ITSM, network monitoring and technical support in Nokia
+telecom subcontractor environments.
+
+Strong experience in troubleshooting, root cause analysis,
+ServiceNow operations, network monitoring, SLA management,
+security support and infrastructure operations.
+
+</p>
+
+
+<div class="buttons">
+
+<a
+href="#experience"
+class="btn btn-primary">
+
+VIEW EXPERIENCE →
+
+</a>
+
+
+<a
+href="mailto:vijegeetha2001@gmail.com"
+class="btn btn-secondary">
+
+CONTACT ME
+
+</a>
+
+</div>
+
+
+<div class="socials">
+
+<a href="mailto:vijegeetha2001@gmail.com">
+@
+</a>
+
+<a href="tel:+917904636812">
+☎
+</a>
+
+</div>
+
+
+</div>
+
+
+<!-- =====================================================
+     PROFILE CARD
+===================================================== -->
+
+<div class="hero-card-wrap reveal">
+
+<div class="hero-card" id="heroCard">
+
+
+<div class="card-top">
+
+<span>
+IT_INFRA_PROFILE
+</span>
+
+
+<span class="online">
+
+<span class="online-dot"></span>
+
+AVAILABLE
+
+</span>
+
+</div>
+
+
+<div class="profile-icon">
+
+✦
+
+</div>
+
+
+<div class="card-name">
+
+Vijayalakshmi
+
+</div>
+
+
+<div class="card-role">
+
+IT INFRASTRUCTURE PROFESSIONAL
+
+</div>
+
+
+<div class="card-lines">
+
+<div class="line">
+<span></span>
+</div>
+
+<div class="line">
+<span></span>
+</div>
+
+<div class="line">
+<span></span>
+</div>
+
+</div>
+
+
+<div style="
+margin-top:22px;
+text-align:center;
+font-family:'JetBrains Mono';
+font-size:8px;
+color:#566579;
+">
+
+NETWORK · ITSM · SERVICENOW · SUPPORT · SECURITY
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about">
+
+<div class="container">
+
+
+<div class="section-title reveal">
+
+<div class="section-number">
+01 // ABOUT
+</div>
+
+<h2>
+Professional Profile
+</h2>
+
+<p>
+Infrastructure experience built through real-world telecom operations.
+</p>
+
+</div>
+
+
+<div class="about-grid">
+
+
+<div class="card reveal">
+
+<h3>
+About Me
+</h3>
+
+<p>
+
+I am an IT infrastructure and network operations
+professional with 3+ years of experience supporting
+telecom and enterprise environments.
+
+<br><br>
+
+My experience includes incident management,
+ServiceNow/ITSM operations, network monitoring,
+technical troubleshooting, root cause analysis,
+SLA management, change management and KPI reporting.
+
+<br><br>
+
+I bring a strong operational foundation in
+troubleshooting, infrastructure support, technical
+documentation and customer service.
+
+</p>
+
+</div>
+
+
+<div class="card reveal">
+
+<h3>
+Core Profile
+</h3>
+
+<ul class="info-list">
+
+<li>
+
+<span>
+Location
+</span>
+
+<span>
+Puducherry, India
+</span>
+
+</li>
+
+
+<li>
+
+<span>
+Experience
+</span>
+
+<span>
+3+ Years
+</span>
+
+</li>
+
+
+<li>
+
+<span>
+Current Role
+</span>
+
+<span>
+FM Engineer
+</span>
+
+</li>
+
+
+<li>
+
+<span>
+Domain
+</span>
+
+<span>
+IT Infrastructure
+</span>
+
+</li>
+
+
+<li>
+
+<span>
+Specialization
+</span>
+
+<span>
+Network Operations
+</span>
+
+</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     SKILLS
+===================================================== -->
+
+<section id="skills">
+
+<div class="container">
+
+
+<div class="section-title reveal">
+
+<div class="section-number">
+02 // SKILLS
+</div>
+
+<h2>
+Technical Skills
+</h2>
+
+<p>
+Core technologies and professional capabilities.
+</p>
+
+</div>
+
+
+<div class="skills">
+
+
+<div class="skill reveal">
+
+<div class="skill-icon">
+NET
+</div>
+
+<h3>
+IT Infrastructure & Networking
+</h3>
+
+<p>
+Strong foundation in enterprise networking
+and infrastructure operations.
+</p>
+
+<div class="tags">
+
+<span class="tag">TCP/IP</span>
+
+<span class="tag">OSI Model</span>
+
+<span class="tag">Routing</span>
+
+<span class="tag">Switching</span>
+
+<span class="tag">Cisco Networking</span>
+
+</div>
+
+</div>
+
+
+<div class="skill reveal">
+
+<div class="skill-icon">
+SEC
+</div>
+
+<h3>
+Network Security
+</h3>
+
+<p>
+Infrastructure security and protection
+experience.
+</p>
+
+<div class="tags">
+
+<span class="tag">
+Firewall Management
+</span>
+
+<span class="tag">
+Network Security
+</span>
+
+<span class="tag">
+Security Fundamentals
+</span>
+
+</div>
+
+</div>
+
+
+<div class="skill reveal">
+
+<div class="skill-icon">
+OPS
+</div>
+
+<h3>
+Operations & Support
+</h3>
+
+<p>
+Experienced in structured IT operations
+and incident resolution.
+</p>
+
+<div class="tags">
+
+<span class="tag">
+Incident Management
+</span>
+
+<span class="tag">
+Problem Management
+</span>
+
+<span class="tag">
+RCA
+</span>
+
+<span class="tag">
+SLA Management
+</span>
+
+</div>
+
+</div>
+
+
+<div class="skill reveal">
+
+<div class="skill-icon">
+ITSM
+</div>
+
+<h3>
+ITSM & ServiceNow
+</h3>
+
+<p>
+End-to-end incident handling and IT service
+management operations.
+</p>
+
+<div class="tags">
+
+<span class="tag">
+ServiceNow
+</span>
+
+<span class="tag">
+ITSM
+</span>
+
+<span class="tag">
+Change Management
+</span>
+
+<span class="tag">
+KPI Monitoring
+</span>
+
+</div>
+
+</div>
+
+
+<div class="skill reveal">
+
+<div class="skill-icon">
+SYS
+</div>
+
+<h3>
+Systems & Tools
+</h3>
+
+<p>
+System administration and technical support
+capabilities.
+</p>
+
+<div class="tags">
+
+<span class="tag">
+Windows Administration
+</span>
+
+<span class="tag">
+Linux Basics
+</span>
+
+<span class="tag">
+IT Asset Management
+</span>
+
+<span class="tag">
+MS Office
+</span>
+
+</div>
+
+</div>
+
+
+<div class="skill reveal">
+
+<div class="skill-icon">
+PRO
+</div>
+
+<h3>
+Professional Skills
+</h3>
+
+<p>
+Strong communication and coordination
+skills developed through operations.
+</p>
+
+<div class="tags">
+
+<span class="tag">
+Documentation
+</span>
+
+<span class="tag">
+Reporting
+</span>
+
+<span class="tag">
+Vendor Coordination
+</span>
+
+<span class="tag">
+Team Collaboration
+</span>
+
+<span class="tag">
+Customer Service
+</span>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     EXPERIENCE
+===================================================== -->
+
+<section id="experience">
+
+<div class="container">
+
+
+<div class="section-title reveal">
+
+<div class="section-number">
+03 // EXPERIENCE
+</div>
+
+<h2>
+Professional Experience
+</h2>
+
+<p>
+3+ years of IT infrastructure and network operations experience.
+</p>
+
+</div>
+
+
+<div class="timeline">
+
+
+<div class="timeline-item reveal">
+
+<div class="timeline-dot"></div>
+
+
+<div class="timeline-card">
+
+<div class="date">
+JAN 2026 — PRESENT
+</div>
+
+<h3>
+FM Engineer
+</h3>
+
+<div class="company">
+Niscom Private Limited · Nokia Subcontractor
+</div>
+
+
+<ul>
+
+<li>
+Act as the primary IT contact, resolving complex
+technical issues to improve system uptime and reliability.
+</li>
+
+<li>
+Manage incidents end-to-end using ITSM tools
+including ServiceNow, from logging through resolution.
+</li>
+
+<li>
+Track incidents against SLA requirements.
+</li>
+
+<li>
+Troubleshoot hardware and software issues across
+the environment.
+</li>
+
+<li>
+Support remote work environments and enforce
+security best practices for end users.
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<div class="timeline-item reveal">
+
+<div class="timeline-dot"></div>
+
+
+<div class="timeline-card">
+
+<div class="date">
+DEC 2023 — AUG 2025
+</div>
+
+<h3>
+Engineer
+</h3>
+
+<div class="company">
+Movate Technologies (CSS Corp) · Nokia Subcontractor
+</div>
+
+
+<ul>
+
+<li>
+Reviewed and interpreted complex technical
+documentation.
+</li>
+
+<li>
+Worked with transmission schematics,
+maintenance manuals and service bulletins.
+</li>
+
+<li>
+Identified and resolved discrepancies in
+technical documentation.
+</li>
+
+<li>
+Ensured accuracy and compliance with
+industry standards.
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<div class="timeline-item reveal">
+
+<div class="timeline-dot"></div>
+
+
+<div class="timeline-card">
+
+<div class="date">
+NOV 2022 — NOV 2023
+</div>
+
+<h3>
+Network Operations Associate I
+</h3>
+
+<div class="company">
+US Technology International Private Limited · Nokia Subcontractor
+</div>
+
+
+<ul>
+
+<li>
+Proactively monitored network performance
+and infrastructure health.
+</li>
+
+<li>
+Identified and escalated potential issues
+before business impact.
+</li>
+
+<li>
+Implemented and managed network security
+measures.
+</li>
+
+<li>
+Tracked KPIs and produced regular network
+health reports.
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+
+<div class="stats">
+
+
+<div class="stat reveal">
+
+<strong data-target="3">
+0
+</strong>
+
+<span>
+YEARS EXPERIENCE
+</span>
+
+</div>
+
+
+<div class="stat reveal">
+
+<strong data-target="3">
+0
+</strong>
+
+<span>
+PROFESSIONAL ROLES
+</span>
+
+</div>
+
+
+<div class="stat reveal">
+
+<strong data-target="5">
+0
+</strong>
+
+<span>
+CORE IT DOMAINS
+</span>
+
+</div>
+
+
+<div class="stat reveal">
+
+<strong>
+∞
+</strong>
+
+<span>
+PROBLEM SOLVING
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     EDUCATION
+===================================================== -->
+
+<section id="education">
+
+<div class="container">
+
+
+<div class="section-title reveal">
+
+<div class="section-number">
+04 // EDUCATION
+</div>
+
+<h2>
+Education
+</h2>
+
+</div>
+
+
+<div class="education">
+
+
+<div class="education-card reveal">
+
+<div class="tag">
+B.TECH · 2022
+</div>
+
+<h3>
+Electronics and Communication Engineering
+</h3>
+
+<p>
+
+Perunthalaivar Kamarajar Institute of Engineering
+and Technology (PKIET), Karaikal
+
+</p>
+
+<div class="score">
+78%
+</div>
+
+</div>
+
+
+<div class="education-card reveal">
+
+<div class="tag">
+HSC · 2018
+</div>
+
+<h3>
+Higher Secondary Certificate
+</h3>
+
+<p>
+
+State Board
+
+<br>
+
+Annai Sivagami Government Higher Secondary
+School, Mudhaliarpet, Puducherry
+
+</p>
+
+<div class="score">
+74%
+</div>
+
+</div>
+
+
+<div class="education-card reveal">
+
+<div class="tag">
+SSLC · 2016
+</div>
+
+<h3>
+Secondary School Leaving Certificate
+</h3>
+
+<p>
+
+State Board
+
+<br>
+
+Sri Saradha Vidhyalaya Matriculation Higher
+Secondary School, Ulundurpet, Kallakurichi District
+
+</p>
+
+<div class="score">
+94%
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact">
+
+<div class="container">
+
+
+<div class="contact-box reveal">
+
+
+<div class="badge">
+
+<span class="badge-dot"></span>
+
+OPEN TO OPPORTUNITIES
+
+</div>
+
+
+<h2>
+Let's Connect.
+</h2>
+
+
+<p>
+
+Interested in connecting for IT infrastructure,
+network operations, technical support and
+related professional opportunities.
+
+</p>
+
+
+<div style="
+margin-top:30px;
+position:relative;
+z-index:3;
+">
+
+<a
+href="mailto:vijegeetha2001@gmail.com"
+class="btn btn-primary">
+
+SEND EMAIL →
+
+</a>
+
+</div>
+
+
+<div class="contact-links">
+
+<a href="tel:+917904636812">
+7904636812
+</a>
+
+<a href="mailto:vijegeetha2001@gmail.com">
+EMAIL
+</a>
+
+<a href="#">
+PUDUCHERRY, INDIA
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+<span>
+VIJAYALAKSHMI_LAKSHMINARAYANAN
+</span>
+
+&nbsp; // &nbsp;
+
+IT INFRASTRUCTURE PROFESSIONAL
+
+&nbsp; // &nbsp;
+
+2026
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   LOADER
+===================================================== */
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("loader")
+        .classList
+        .add("hide");
+
+    },1900);
+
+});
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList
+    .toggle("show");
+
+}
+
+
+document
+.querySelectorAll(".nav-links a")
+.forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        document
+        .getElementById("navLinks")
+        .classList
+        .remove("show");
+
+    });
+
+});
+
+
+/* =====================================================
+   CURSOR
+===================================================== */
+
+const cursor=
+document.querySelector(".cursor");
+
+const ring=
+document.querySelector(".cursor-ring");
+
+let mouseX=0;
+let mouseY=0;
+
+let ringX=0;
+let ringY=0;
+
+
+document.addEventListener("mousemove",e=>{
+
+    mouseX=e.clientX;
+    mouseY=e.clientY;
+
+    cursor.style.left=
+        mouseX+"px";
+
+    cursor.style.top=
+        mouseY+"px";
+
+});
+
+
+function cursorAnimation(){
+
+    ringX +=
+        (mouseX-ringX)*.12;
+
+    ringY +=
+        (mouseY-ringY)*.12;
+
+    ring.style.left=
+        ringX+"px";
+
+    ring.style.top=
+        ringY+"px";
+
+    requestAnimationFrame(
+        cursorAnimation
+    );
+
+}
+
+cursorAnimation();
+
+
+document
+.querySelectorAll(
+    "a,.skill,.card,.stat,.education-card,.timeline-card"
+)
+.forEach(el=>{
+
+    el.addEventListener(
+        "mouseenter",
+        ()=>{
+            ring.classList.add("hover");
+        }
+    );
+
+    el.addEventListener(
+        "mouseleave",
+        ()=>{
+            ring.classList.remove("hover");
+        }
+    );
+
+});
+
+
+/* =====================================================
+   TYPING ANIMATION
+===================================================== */
+
+const words=[
+
+    "IT Infrastructure Professional",
+
+    "Network Operations Specialist",
+
+    "Technical Support Engineer",
+
+    "ITSM & ServiceNow Professional",
+
+    "Infrastructure Operations Specialist"
+
+];
+
+let wordIndex=0;
+
+let charIndex=0;
+
+let deleting=false;
+
+const typing=
+document.getElementById("typing");
+
+
+function typeEffect(){
+
+    const word=
+        words[wordIndex];
+
+
+    if(!deleting){
+
+        typing.textContent=
+            word.substring(
+                0,
+                charIndex+1
+            );
+
+        charIndex++;
+
+
+        if(
+            charIndex===
+            word.length
+        ){
+
+            deleting=true;
+
+            setTimeout(
+                typeEffect,
+                1500
+            );
+
+            return;
+        }
+
+    }
+
+    else{
+
+        typing.textContent=
+            word.substring(
+                0,
+                charIndex-1
+            );
+
+        charIndex--;
+
+
+        if(charIndex===0){
+
+            deleting=false;
+
+            wordIndex=
+                (wordIndex+1)
+                %
+                words.length;
+
+        }
+
+    }
+
+
+    setTimeout(
+        typeEffect,
+        deleting?40:70
+    );
+
+}
+
+typeEffect();
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+const revealElements=
+document.querySelectorAll(".reveal");
+
+
+const observer=
+new IntersectionObserver(
+(entries)=>{
+
+    entries.forEach(entry=>{
+
+        if(
+            entry.isIntersecting
+        ){
+
+            entry.target
+            .classList
+            .add("active");
+
+        }
+
+    });
+
+},
+{
+    threshold:.12
+});
+
+
+revealElements.forEach(el=>{
+
+    observer.observe(el);
+
+});
+
+
+/* =====================================================
+   COUNTERS
+===================================================== */
+
+let countersStarted=false;
+
+
+function startCounters(){
+
+    if(countersStarted)
+        return;
+
+
+    const stats=
+        document.querySelector(
+            ".stats"
+        );
+
+
+    if(
+        stats.getBoundingClientRect()
+        .top
+        <
+        window.innerHeight-100
+    ){
+
+        countersStarted=true;
+
+
+        document
+        .querySelectorAll(
+            "[data-target]"
+        )
+        .forEach(counter=>{
+
+            const target=
+                Number(
+                    counter.dataset.target
+                );
+
+            let current=0;
+
+
+            const interval=
+                setInterval(()=>{
+
+                    current++;
+
+                    counter.textContent=
+                        current;
+
+
+                    if(
+                        current>=target
+                    ){
+
+                        clearInterval(
+                            interval
+                        );
+
+                    }
+
+                },80);
+
+        });
+
+    }
+
+}
+
+
+window.addEventListener(
+    "scroll",
+    startCounters
+);
+
+startCounters();
+
+
+/* =====================================================
+   3D PROFILE CARD
+===================================================== */
+
+const heroCard=
+document.getElementById(
+    "heroCard"
+);
+
+
+heroCard.addEventListener(
+"mousemove",
+e=>{
+
+    if(
+        window.innerWidth<900
+    )
+        return;
+
+
+    const rect=
+        heroCard.getBoundingClientRect();
+
+
+    const x=
+        e.clientX-
+        rect.left;
+
+
+    const y=
+        e.clientY-
+        rect.top;
+
+
+    const centerX=
+        rect.width/2;
+
+
+    const centerY=
+        rect.height/2;
+
+
+    const rotateX=
+        ((y-centerY)/
+        centerY)*-6;
+
+
+    const rotateY=
+        ((x-centerX)/
+        centerX)*6;
+
+
+    heroCard.style.transform=
+        `
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        translateZ(12px)
+        `;
+
+});
+
+
+heroCard.addEventListener(
+"mouseleave",
+()=>{
+
+    heroCard.style.transform=
+        "rotateX(0deg) rotateY(0deg)";
+
+});
+
+
+/* =====================================================
+   PARTICLE SYSTEM
+===================================================== */
+
+const canvas=
+document.getElementById(
+    "particles"
+);
+
+const ctx=
+canvas.getContext("2d");
+
+
+let particles=[];
+
+
+function resizeCanvas(){
+
+    canvas.width=
+        window.innerWidth;
+
+    canvas.height=
+        window.innerHeight;
+
+}
+
+resizeCanvas();
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+class Particle{
+
+    constructor(){
+
+        this.x=
+            Math.random()
+            *
+            canvas.width;
+
+        this.y=
+            Math.random()
+            *
+            canvas.height;
+
+        this.size=
+            Math.random()
+            *1.5+.3;
+
+        this.speedX=
+            (Math.random()-.5)
+            *.3;
+
+        this.speedY=
+            (Math.random()-.5)
+            *.3;
+
+        this.alpha=
+            Math.random()
+            *.5+.08;
+
+    }
+
+
+    update(){
+
+        this.x+=
+            this.speedX;
+
+        this.y+=
+            this.speedY;
+
+
+        if(
+            this.x<0 ||
+            this.x>canvas.width
+        ){
+
+            this.speedX*=-1;
+
+        }
+
+
+        if(
+            this.y<0 ||
+            this.y>canvas.height
+        ){
+
+            this.speedY*=-1;
+
+        }
+
+    }
+
+
+    draw(){
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle=
+            `rgba(
+                0,
+                183,
+                255,
+                ${this.alpha}
+            )`;
+
+        ctx.fill();
+
+    }
+
+}
+
+
+function createParticles(){
+
+    particles=[];
+
+
+    const amount=
+        Math.min(
+            110,
+            Math.floor(
+                window.innerWidth/11
+            )
+        );
+
+
+    for(
+        let i=0;
+        i<amount;
+        i++
+    ){
+
+        particles.push(
+            new Particle()
+        );
+
+    }
+
+}
+
+
+createParticles();
+
+
+window.addEventListener(
+    "resize",
+    createParticles
+);
+
+
+function connectParticles(){
+
+    for(
+        let a=0;
+        a<particles.length;
+        a++
+    ){
+
+        for(
+            let b=a+1;
+            b<particles.length;
+            b++
+        ){
+
+            const dx=
+                particles[a].x-
+                particles[b].x;
+
+
+            const dy=
+                particles[a].y-
+                particles[b].y;
+
+
+            const distance=
+                Math.sqrt(
+                    dx*dx+
+                    dy*dy
+                );
+
+
+            if(
+                distance<120
+            ){
+
+                ctx.beginPath();
+
+
+                ctx.strokeStyle=
+                    `rgba(
+                        22,
+                        131,
+                        255,
+                        ${.08*
+                        (1-distance/120)}
+                    )`;
+
+
+                ctx.lineWidth=.5;
+
+
+                ctx.moveTo(
+                    particles[a].x,
+                    particles[a].y
+                );
+
+
+                ctx.lineTo(
+                    particles[b].x,
+                    particles[b].y
+                );
+
+
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+}
+
+
+function animateParticles(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    particles.forEach(
+        particle=>{
+
+            particle.update();
+
+            particle.draw();
+
+        }
+    );
+
+
+    connectParticles();
+
+
+    requestAnimationFrame(
+        animateParticles
+    );
+
+}
+
+
+animateParticles();
+
+
+/* =====================================================
+   MAGNETIC BUTTON EFFECT
+===================================================== */
+
+document
+.querySelectorAll(".btn")
+.forEach(button=>{
+
+    button.addEventListener(
+        "mousemove",
+        e=>{
+
+            const rect=
+                button.getBoundingClientRect();
+
+
+            const x=
+                e.clientX-
+                rect.left-
+                rect.width/2;
+
+
+            const y=
+                e.clientY-
+                rect.top-
+                rect.height/2;
+
+
+            button.style.transform=
+                `
+                translate(${x*.12}px,
+                           ${y*.12}px)
+                scale(1.04)
+                `;
+
+        }
+    );
+
+
+    button.addEventListener(
+        "mouseleave",
+        ()=>{
+
+            button.style.transform=
+                "";
+
+        }
+    );
+
+});
+
+
+/* =====================================================
+   PARALLAX BACKGROUND
+===================================================== */
+
+window.addEventListener(
+    "scroll",
+    ()=>{
+
+        const scrollY=
+            window.scrollY;
+
+
+        document
+        .querySelectorAll(".blob")
+        .forEach(
+            (blob,index)=>{
+
+                const speed=
+                    index===0
+                    ? .08
+                    : -.05;
+
+
+                blob.style.transform=
+                    `translateY(
+                        ${scrollY*speed}px
+                    )`;
+
+            }
+        );
+
+    }
+);
+
+
+/* =====================================================
+   ACTIVE NAVIGATION
+===================================================== */
+
+const sections=
+document.querySelectorAll(
+    "section[id]"
+);
+
+
+const navItems=
+document.querySelectorAll(
+    ".nav-links a"
+);
+
+
+window.addEventListener(
+    "scroll",
+    ()=>{
+
+        let current="";
+
+
+        sections.forEach(section=>{
+
+            const sectionTop=
+                section.offsetTop-150;
+
+
+            if(
+                window.scrollY>=
+                sectionTop
+            ){
+
+                current=
+                    section.getAttribute(
+                        "id"
+                    );
+
+            }
+
+        });
+
+
+        navItems.forEach(link=>{
+
+            link.style.color=
+                "#8292a7";
+
+
+            if(
+                link.getAttribute(
+                    "href"
+                )===
+                "#"+current
+            ){
+
+                link.style.color=
+                    "#00d9ff";
+
+            }
+
+        });
+
+    }
+);
+
+
+/* =====================================================
+   TILT SKILL CARDS
+===================================================== */
+
+document
+.querySelectorAll(".skill")
+.forEach(card=>{
+
+    card.addEventListener(
+        "mousemove",
+        e=>{
+
+            if(
+                window.innerWidth<900
+            )
+                return;
+
+
+            const rect=
+                card.getBoundingClientRect();
+
+
+            const x=
+                e.clientX-
+                rect.left;
+
+
+            const y=
+                e.clientY-
+                rect.top;
+
+
+            const rotateX=
+                ((y-
+                rect.height/2)/
+                rect.height)*-5;
+
+
+            const rotateY=
+                ((x-
+                rect.width/2)/
+                rect.width)*5;
+
+
+            card.style.transform=
+                `
+                translateY(-14px)
+                rotateX(${rotateX}deg)
+                rotateY(${rotateY}deg)
+                `;
+
+        }
+    );
+
+
+    card.addEventListener(
+        "mouseleave",
+        ()=>{
+
+            card.style.transform=
+                "";
+
+        }
+    );
+
+});
+
+
+</script>
+
+</body>
+</html>
